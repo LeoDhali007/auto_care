@@ -86,3 +86,10 @@ INSERT INTO services (name, description, price, active) VALUES
 ('Engine Diagnostic', 'Computer-assisted checks to identify engine issues.', 499.00, 1),
 ('AC Service & Repair', 'Air conditioning inspection, cleaning, and repair for reliable cabin cooling.', 999.00, 1),
 ('Car Wash & Cleaning', 'Exterior wash and interior cleaning to keep your vehicle fresh.', 399.00, 1);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  id VARCHAR(128) PRIMARY KEY,
+  data MEDIUMTEXT NOT NULL,
+  last_activity INT UNSIGNED NOT NULL,
+  KEY sessions_last_activity (last_activity)
+) ENGINE=InnoDB;

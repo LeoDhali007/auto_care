@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__) . '/app/config/config.php'; verify_csrf();
 if (current_user()) redirect(current_user()['role']==='admin'?'admin/index.php':'customer/index.php'); $error='';
 if ($_SERVER['REQUEST_METHOD']==='POST') { $email=strtolower(trim($_POST['email']??'')); $q=db()->prepare('SELECT id,full_name,password_hash FROM customers WHERE email=?'); $q->execute([$email]); $user=$q->fetch(); if($user && password_verify($_POST['password']??'',$user['password_hash'])) { session_regenerate_id(true); $_SESSION['user']=['id'=>(int)$user['id'],'name'=>$user['full_name'],'role'=>'customer']; redirect('customer/index.php'); } $error='Email or password is incorrect.'; }

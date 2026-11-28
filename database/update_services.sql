@@ -1,4 +1,4 @@
-﻿USE autocare_pro;
+USE autocare_pro;
 
 -- Add the admin payment attribution field when upgrading an older database.
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS recorded_by_admin TINYINT UNSIGNED NULL;

@@ -82,10 +82,16 @@ $dbUser = getenv('AUTOCARE_DB_USER') ?: 'root';
 $dbPassword = getenv('AUTOCARE_DB_PASS') ?: '';
 
 try {
-    $pdo = new PDO("mysql:host={$host};dbname={$database};charset=utf8mb4", $dbUser, $dbPassword, [
+    $port = getenv('AUTOCARE_DB_PORT') ?: '3306';
+    $options = [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_EMULATE_PREPARES => false,
-    ]);
+    ];
+    $ca = getenv('AUTOCARE_DB_SSL_CA') ?: '';
+    if ($ca !== '') {
+        $options[class_exists('Pdo\\Mysql') ? \Pdo\Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA] = $ca;
+    }
+    $pdo = new PDO("mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4", $dbUser, $dbPassword, $options);
     $hash = password_hash($password, PASSWORD_DEFAULT);
     unset($password);
 

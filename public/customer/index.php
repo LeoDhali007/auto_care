@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__,2).'/app/config/config.php';
 $user = require_customer();
 $q = db()->prepare('SELECT id,make,model,registration_number FROM vehicles WHERE customer_id=? ORDER BY id DESC');

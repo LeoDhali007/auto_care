@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__) . '/app/config/config.php'; verify_csrf();
 if (current_user()) redirect(current_user()['role'] === 'admin' ? 'admin/index.php' : 'customer/index.php');
 $errors=[];

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__) . '/app/config/config.php';
 $defaultServices = [
     ['name' => 'General Service', 'description' => 'Routine checks and scheduled maintenance to keep your vehicle dependable.', 'price' => 1499],
